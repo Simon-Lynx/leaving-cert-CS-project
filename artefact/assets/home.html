@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- load imagery onto memory so i dont get a weird white background -->
+    <!-- https://web.dev/articles/preload-responsive-images -->
+    <link rel="preload" href="/assets/image1.jpg" as="image">
+    <link rel="preload" href="/assets/image2.jpg" as="image">
+    <link rel="preload" href="/assets/image3.jpg" as="image">
+    <link rel="preload" href="/assets/image4.jpg" as="image">
+    <link rel="preload" href="/assets/image5.jpg" as="image">
+    <link rel="preload" href="/assets/image6.jpg" as="image">
+    <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-compat.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    
+        <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #010850, #e0dada, #006278);
+            background-size: 400% 400%;
+            animation: gradientAnimation 10s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        } */
+        /* https://brandkit.com/asset-page/170729-how-to-create-a-background-image-slide-show-using-css-animations-no-javascript-required */
+        /* adapted code from link above*/
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            /*background-size: cover;*/
+            background-size: auto; /* Allow the image to repeat at its original size */
+            background-repeat: repeat;
+            background-position: center;
+            animation: backgroundFade 40s infinite;
+            animation-timing-function: ease-in-out;
+            }
+
+            @keyframes backgroundFade {
+                0% { background-image: url(/assets/image1.jpg); }
+                16% { background-image: url(/assets/image2.jpg); }
+                33% { background-image: url(/assets/image3.jpg); }
+                49% { background-image: url(/assets/image4.jpg); }
+                66% { background-image: url(/assets/image5.jpg); }
+                83% { background-image: url(/assets/image6.jpg); }
+                100% { background-image: url(/assets/image1.jpg); }
+            }
+        
+        h1 {
+            font-size: 3rem;
+            color: rgb(0, 0, 0);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons in Top-Left Corner */
+        .button-container {
+            position: fixed; /* Fixed position at the top-left */
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px; /* Space between buttons */
+            z-index: 1000; /* Ensure buttons stay on top */
+        }
+
+        .fancy-button {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #4720bc;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .fancy-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .fancy-button:active {
+            background-color: #1c5980;
+            transform: translateY(0);
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+            margin-top: 80px; /* Add margin to avoid overlap with buttons */
+        }
+
+        .form-container label {
+            display: block;
+            margin: 10px 0 5px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            background: #3498db;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .form-container button:hover {
+            background: #2980b9;
+        }
+
+        /* Table to Display Submitted Data */
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        table th,
+        table td {
+            padding: 10px;
+            text-align: left;
+            color: rgb(255, 255, 255);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        table th {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            width: 100%;
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+
+        .social-icons {
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            color: #3498db;
+        }
+    
+    </style>
+</head>
+<body>
+    <!-- Buttons in Top-Left Corner -->
+    <div class="button-container">
+        <button class="fancy-button" onclick="window.location.href='/assets/home.html'">Home</button>
+        <button class="fancy-button" onclick="window.location.href='/visualizations'">Visualizations</button>
+        <button class="fancy-button" onclick="window.location.href='/assets/recommendations.html'">Recommendations</button>
+    </div>
+
+    <!-- Welcome Message -->
+    <h1>Welcome!</h1>
+
+    <!-- Form Container -->
+    <div class="form-container">
+        <h2>Submit Your Feedback</h2>
+        <form id="form">
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+
+            <label for="donation">Donation Amount ($)</label>
+            <input type="number" id="donation" min="0" step="0.01" required>
+
+            <label for="showDonation">Show Donation on Table?</label>
+            <select id="showDonation" required>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+            
+            <label for="rating">Rating (1-10)</label>
+            <input type="number" id="rating" min="1" max="10" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" required></textarea>
+
+            <label for="startDate">Date of data visualised:</label>
+            <input type="date" id="startDate" name="startDate" value="2019-01-01" required/><br/><br/>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Table to Display Submitted Data -->
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Donation ($)</th>
+                <th>Rating</th>
+                <th>Message</th>
+                <th>Date Visualised</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 DataViz. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.linkedin.com" class="icon linkedin">LinkedIn</a>
+            <a href="https://github.com" class="icon github">GitHub</a>
+            <a href="https://www.instagram.com" class="icon instagram">Instagram</a>
+            <a href="https://www.youtube.com" class="icon youtube">YouTube</a>
+        </div>
+    </footer>
+
+    <script>
+        //Firebase setup
+        const firebaseConfig = {
+            apiKey: "AIzaSyBCObAc06virM7o6twyarsN4kHyL5lEMmo",
+            authDomain: "lc2025-929a0.firebaseapp.com",
+            databaseURL: "https://lc2025-929a0-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "lc2025-929a0",
+            storageBucket: "lc2025-929a0.firebasestorage.app",
+            messagingSenderId: "103449331839",
+            appId: "1:103449331839:web:be73c96ac679036bf5974a"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        //avaScript to handle form submission and display data
+        const form = document.querySelector('form');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // set variables to inputs by referencing their ids
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const donation = document.getElementById('donation').value;
+            const rating = document.getElementById('rating').value;
+            const showDonation = document.getElementById('showDonation').value;
+            const message = document.getElementById('message').value;
+            const startDate = document.getElementById('startDate').value;
+
+            // Validation system
+            if (!name || !email || !donation || !rating || !showDonation || !message || !startDate) {
+                alert('Please fill out all fields.');
+                return;
+            }
+
+            // Add data to the table
+            const tableBody = document.querySelector('#dataTable tbody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${email}</td>
+                <td>${showDonation === 'yes' ? donation : 'Hidden'}</td>
+                <td>${rating}</td>
+                <td>${message}</td>
+                <td>${startDate}</td>
+            `;
+            tableBody.appendChild(newRow);
+
+            //Push form data to Firebase 
+            database.ref('form').push({
+                name: name,
+                email: email,
+                donation: donation,
+                showDonation: showDonation,
+                rating: rating,
+                message: message,
+                startDate: startDate,
+                whenSubmitted: new Date().toString()
+            }, function(error) {
+                if (error) {
+                    console.error('Data could not be saved: ' + error);
+                } else {
+                    console.log('Data saved successfully!');
+                }
+            });
+
+            // Clear the form for next time
+            form.reset();
+        });
+    </script>
+</body>
+</html>
+

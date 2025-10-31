@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+</html>
+<html>
+    <head>
+        {%metas%}
+        <title>{%title%}</title>
+        {%favicon%}
+        {%css%}
+        <style>
+            /* Body styling with gradient background */
+            body {
+                min-height: 100vh;
+                max-height: 5700px;
+                background: linear-gradient(45deg, #010850, #ffffff, #006278);
+                animation: gradientAnimation 10s ease infinite;
+                align-items: center;
+                font-family: 'Poppins', sans-serif;
+            }
+
+            /* Gradient animation */
+            @keyframes gradientAnimation {
+                0% {
+                    background-position: 0% 50%;
+                }
+                50% {
+                    background-position: 100% 50%;
+                }
+                100% {
+                    background-position: 0% 50%;
+                }
+            }
+
+            /* Content container */
+            .content-container {
+                max-width: 5700px;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 3rem;
+                color: white;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+                margin-top: 20px;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+
+            .button-container {
+                background: rgba(255, 255, 255, 0.2);
+                padding: 20px 40px;
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                margin-bottom: 20px; /* Add margin to separate from other content */
+            }
+
+            .fancy-button {
+                display: inline-block;
+                padding: 10px 20px;
+                font-size: 1.2rem;
+                font-weight: bold;
+                color: white;
+                background-color: #4720bc;
+                border: none;
+                border-radius: 50px;
+                cursor: pointer;
+                text-align: center;
+                text-decoration: none;
+                transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .fancy-button:hover {
+                background-color: #2980b9;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+            }
+
+            .fancy-button:active {
+                background-color: #1c5980;
+                transform: translateY(0);
+                box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+            }
+            
+
+        </style>
+    </head>
+    <body>
+        <!-- Wrap  content in container -->
+        <div class="content-container">
+        
+            <h1>Welcome to the Data Visualization App</h1>
+
+       
+            <div class="button-container">
+                <button class="fancy-button" onclick="window.location.href='/assets/home.html'">Home</button>
+                <button class="fancy-button" onclick="window.location.href='/visualizations'">Visualizations</button>
+                <button class="fancy-button" onclick="window.location.href='/assets/recommendations.html'">Recommendations</button>
+            </div>
+
+            <!-- Dash App Content -->
+            <div id="custom-root">
+                {%app_entry%}
+            </div>
+        </div>
+
+        <!-- Dash App CSS and JS files -->
+        <footer>
+            {%config%}
+            {%scripts%}
+            {%renderer%}
+        </footer>
+    </body>
+</html>

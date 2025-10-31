@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(45deg, #010850, #e0dada, #006278);
+        background-size: 400% 400%;
+        animation: gradientAnimation 10s ease infinite;
+    }
+
+    @keyframes gradientAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    /* https://brandkit.com/asset-page/170729-how-to-create-a-background-image-slide-show-using-css-animations-no-javascript-required */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgb(36, 10, 65);
+        font-size: 1.1rem;
+    }
+
+    th {
+        background-color: rgba(71, 32, 188, 0.8);
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 1.6rem;
+    }
+
+    tr:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    td {
+        font-size: 1.3rem;
+        line-height: 1.5;
+    }
+
+    h1 {
+        font-size: 5rem;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        margin-top: 100px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 2rem;
+        color: rgb(94, 19, 223);
+        text-shadow: 2px 2px 4px rgba(247, 244, 244, 0.5);
+        margin-top: 30px;
+        margin-bottom: 5px;
+    }
+
+    /* Buttons in Top-Left Corner */
+    .button-container {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 1000;
+    }
+
+    .fancy-button {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: bold;
+        color: white;
+        background-color: #4720bc;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .fancy-button:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .fancy-button:active {
+        background-color: #1c5980;
+        transform: translateY(0);
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Blog-Style Container */
+    .blog-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        width: 90%;
+        max-width: 1600px;
+        margin-top: 70px;
+        margin-bottom: 40px;
+    }
+
+    .blog-card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 80px;
+    }
+
+    .blog-card img {
+        width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .blog-card p {
+        color: rgb(36, 10, 65);
+        font-size: 1.3rem;
+        line-height: 1.6;
+    }
+
+    .blog-card .image-left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .blog-card .image-left img {
+        width: 50%;
+    }
+
+    .blog-card .image-right {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .blog-card .image-right img {
+        width: 50%;
+    }
+    
+
+    .form-container {
+        background: rgba(255, 255, 255, 0.2); /* Semi-transparent white background */
+       /* backdrop-filter: blur(10px); /* Blur effect */
+        padding: 20px 40px;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        width: 709px;
+        height:360px;
+        text-align: center;
+    }
+
+    .form-container label {
+        display: block;
+        margin: 10px 0 5px;
+        color: rgb(25, 32, 83);
+        font-weight: bold;
+        font-size: 25px;
+    }
+
+    .form-container input,
+    .form-container textarea,
+    .form-container select {
+        width: 100%;
+        padding: 20px;
+        margin-bottom: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        color: rgb(58, 34, 178);
+        font-size: 25px;
+    }
+
+    .form-container button {
+        width: 100%;
+        padding: 10px;
+        background: #3498db;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .form-container button:hover {
+        background: #2980b9;
+    }
+
+    /* Footer */
+    footer {
+        width: 100%;
+        background: black;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        margin-top: auto;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+
+    .social-icons a {
+        color: white;
+        margin: 0 10px;
+        font-size: 1.5rem;
+        text-decoration: none;
+    }
+
+    .social-icons a:hover {
+        color: #3498db;
+    }
+
+    ul {
+        list-style-type: disc;
+        margin-left: 20px;
+    }
+
+    code {
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: monospace;
+    }
+    .workflowh1 {
+        font-size: 2.5rem;
+        color: rgb(97, 22, 236);
+        text-shadow: 2px 2px 4px rgba(237, 229, 229, 0.5);
+        margin-top: 30px;
+        margin-bottom: 5px;
+    }
+    .card-embed {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    min-height: 500px;
+    min-width: 500px;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex; /* Use flexbox for centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    margin-top: 80px;
+}
+</style>
+</head>
+<body>
+    <div class="gradient-background"></div>
+    <div class="button-container">
+        <a href="#vid" class="fancy-button">Video Report</a>
+        <a href="#Investigation" class="fancy-button">Investigation</a>
+        <a href="#Plan" class="fancy-button">Plan and Design</a>
+        <a href="#Log" class="fancy-button">Progress Log</a>
+        <a href="#Report" class="fancy-button">Create</a>
+        <a href="#Flowchart" class="fancy-button">Flowchart</a>
+        <a href="#Psuedocode" class="fancy-button">Psuedocode</a>
+        <a href='#TestCases' class="fancy-button">Testing</a>
+        <a href="#Evaluation" class="fancy-button">Evaluation</a>
+        <a href="#references" class="fancy-button">References</a>
+        <a href="#Word_Count" class="fancy-button">Word Count</a>
+    </div>
+    <h1>Leaving Certificate Comp Sci Project 2025 <i><b>Exam Number</b> #262477</i></h1>
+        <div class="blog-container">
+            <div class = "card-embed" id ="vid">
+                <iframe width="1280" height="720" src="262477.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="blog-card" id = 'Investigation'>
+                <h2>Investigation</h2> 
+                <p>“Data is the new oil. Like oil, data is valuable, but if unrefined it cannot really be used.” Although this statement is true, it neglects to mention that one should ethically refine data. Each column’s meaning should be understood before you wrangle and clean it. Starting this project, I sought a high-quality dataset with geospatial information to analyze and visualize patterns effectively. Duplicates and null values wouldn’t impair my analysis as long as my dataset was large enough. I became interested in Geospatial data during my TY work experience as I learned about ArcGIS (Create a project—ArcGIS Pro) and its potential to inform decisions through tools like heatmaps and satellite imagery. 
+                    I wanted a reliable dataset that contained geospatial data so I explored several datasets and APIs from reputable organizations. I looked to organisations such as Sita (API Catalog | SITA), Flightradar24 (API subscriptions & credits) and the Federal Aviation Administration (FAA Data Portal | Federal Aviation Administration) to inquire about their air traffic APIs. I soon realised that companies typically don’t host their data freely online. So I turned my focus to open datasets. I researched various CSV datasets in areas I find interesting (STEM, Society, Economic). These include (Discover São Paulo: Apartment Prices Insights $$) (2015 Flight Delays and Cancellations) (Meteorite Landings | NASA Open Data Portal). 
+                    I selected (US Accidents (2016 - 2023)) for its size, geographical quality and topic. Road safety is an issue particularly amongst young people in Ireland where we lack other modes of transport. America has the biggest car culture in the world and so any recommendations on their accidents should be applied elsewhere. The dataset includes accident locations and factors such as temperature and visibility, which can influence accident severity. Eg: The temperature may have been below zero causing ice to form on road surfaces. This information allowed me to generate insights and recommendations for improving road safety. 
+                    I took inspiration from <a href = "https://www.amazon.co.uk/s?k=xbox&qid=1734806096&rnid=389048011&ref=sr_nr_p_36_0_0&low-price=200&high-price=560">Amazon</a> for their interactive filters to help users efficiently explore accident data. The variety of options Amazon provides ensures accessibility for users with different needs. Similarly, PowerCheck.ie influenced my plan to integrate geospatial visualizations. Its accessible design, symbology, and interactivity make data approachable by visualising it. This aligns with my goal of raising awareness about accident data and methods that we can take to prevent them.
+                    
+                    </p>
+                </div>
+
+            <div class = "blog-card", id = "Plan">
+                <h2>Plan and Design</h2>
+                <p> When trying to import libraries on VScode I got an environment permission error on the computer. To resolve this, I set up an Anaconda environment so I could utilise Geopandas, folium, pandas, plotly and Jupyter Notebook functionality in my vscode IDE.<a href="https://www.datawars.io/">My experience</a> with data analytics has shown me that Jupyter Notebooks are highly efficient for iterative development. They will enable me to test parts of my algorithms incrementally, avoiding the need to rerun the entire code—an invaluable feature when working with large datasets. Moreover, Jupyter's cell-based structure will help me easily identify logical or syntax errors and provide a step-by-step demonstration of my algorithms in action.
+                    Pandas is used to read CSV files and perform data analytics. It is essential for data manipulation and analysis due to its powerful data structures like DataFrames. Once cleaned and processed, I will employ Geopandas to handle geospatial data. Its accessibility makes it my favorite tool, especially since it allows me to map data points using just latitude and longitude coordinates. With these tools, I will prepare my dataset for visualization.
+                    For the next phase, I will develop a website using the Dash framework. Dash's simplicity and seamless integration with Python will minimize my reliance on JavaScript, allowing me to focus on creating a smooth user experience. It’s easier to pick up than Flask and it has great compatibility with plotly. Using the Dash framework will keep the project simple due to it replacing the vast majority of the javascript logic. I want the user to be able to filter the data to create graphics that they can then export. This is made possible by the plotly library which renders interactive data visualizations. The filtering computation will be handled via python on the client device and the dash outputs will refresh when the user configures the multi-variable filters. I will implement layer control via folium on the maps, giving users the ability to toggle data layers, customize the map view and search for anywhere in the world. 
+                    I will implement a form where users can submit input data, which will be sent to a Firebase database via JavaScript. This approach will streamline the process, as JavaScript offers a simpler mechanism for interacting with Firebase compared to Python. I will set Firebase read and write permissions to True, enabling the database to store user data which will then be visualized on the website, providing users with a representation of their input.
+                </p>
+                <img src = "img6.png">
+            </div>
+
+            <div class="blog-card" id="Log">
+                <table>
+                    <tr>
+                        <th>Week</th>
+                        <th>Details</th>
+                    </tr>
+                    <tr>
+                        <td>Week 1</td>
+                        <td>Installed Anaconda so I could import Geopandas to use on a Jupyter notebook. Researched datasets and found a 3GB road accident CSV file. Wrote investigation. Started Plan and Design. Plotted car accidents on the USA map within Jupyter notebook.
+                            Experimented with Flask, watched tutorial on Dash. Ultimately chose to do Flask app. Data cleaning and wrangling - string slicing to get year, street name.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Week 2</td>
+                        <td>Created Flask app and tried creating callbacks to give the user the ability to filter data.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 3</td>
+                        <td>Stopped trying to work on the app itself and instead used Plotly to create graphs in Jupyter notebook. Converted time series from string to time object and used regex to remove extra 0s from the end.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 4</td>
+                        <td>Christmas</td>
+                    </tr>
+                    <tr>
+                        <td>Week 5</td>
+                        <td>Added a states GeoDataFrame so I could plot state boundaries on the map as well. Gave the user the ability to toggle these data layers.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 6</td>
+                        <td>Added a counties GeoDataFrame and did lots of filtering to get a choropleth map based on crash numbers by county.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 7</td>
+                        <td>Ditched the Flask app and implemented Dash instead. Created a basic layout with states dropdown, calendar, and severity slider. Changed choropleth to run data per state instead of county. Got maps running on the app.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 8</td>
+                        <td>Added pie proportion, bar severity, and histogram to the app. Implemented a second callback to handle filtering by click data from the hour and day bar charts/histograms. Tried to make a clean data CSV and use it instead of the original but got a datetime object conversion error that I couldn't fix.
+                            Made an animation out of the pie chart. Made code more efficient. Reduced redundant repeated filtering → halved loading times.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Week 9</td>
+                        <td>Tried to implement multiple Dash pages → failed miserably. Read online for alternatives/workarounds. Found Dash documentation to override built-in Dash JavaScript and HTML.
+                            Implemented intelligent design whereby only one page contains Dash elements. The app opens an HTML file and checks the pathname URL before any computation takes place → returns blank if not the visualizations page, therefore only returning the HTML file's output → very fast to load, and all page switching happens through HTML and JS → more simplicity.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Week 10</td>
+                        <td>Added to my home page, making a form and used some light JS to collect const variables and set up Firebase to store user data from the form. Implemented heavy use of CSS with gradient animation for the background of the home page and app.py CSS initial screen. Intelligent design → place home button div in custom template only and use it to open other HTML files instead of Dash doing it the way it currently does for the custom-template.html file.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 11</td>
+                        <td>Created Plotly charts via Jupyter notebook and downloaded them as JPG so I could place them inside recommendations.html. Spiced up the recommendations page with CSS and basic JS logic to give the user a yes, maybe, or no answer when provided with car journey factor variables.</td>
+                    </tr>
+                    <tr>
+                        <td>Week 12</td>
+                        <td>Changed the recommendation background to linear gradient animation and changed home.html to have images of car crashes fade in and out. Fixed white screen error by forcing images to be preloaded onto cache memory.</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="blog-card" id="Report">
+                <h2>Create</h2>
+                <p>
+                    My project, "Car Accident Data Visualization and Analysis" provides a user-friendly interface to visualize and analyze road accident data from the United States. By creating this data visualization tool, I aimed to make this information more accessible and interactive for researchers, policymakers, and the general public. The data is taken from <a href="https://www.kaggle.com/code/devbilalkhan/geospatial-insights-us-car-accidents/input">kaggle</a> and is in CSV format. The project consists of a Dash application with a few lines of Flask to run python in conjunction with HTML, CSS, and JavaScript. I used Pandas to filter my data for analytics, cleaning and sorting.
+                    To enhance usability, I designed the interface with simplicity in mind, ensuring that all filtering options were easy to understand and apply. I tested the app on multiple screen sizes to ensure bootstrap CSS was functioning properly when minimising and maximising the screen size. Additionally, to improve accessibility, I didn't use color palettes, instead I used imagery and blurred containers that are distinguishable for colorblind users and ensured that all graphs had clear labels. 
+                    Users can navigate to the visualisations page and enter in their details that they wish to filter by. Similar to Amazon or Google flights. The python script also allows them to not enter details at the expense of computing time. Their details are fed directly into the python script because the visualisations page is a dash app and the user is entering details into dash components which feed inputs to my dash callbacks. The callbacks update every time an input is changed. For larger dash apps this can be problematic but this project is relatively small and doesnt contain that many inputs. 
+                    This is more efficient than routing the details through javacript to firebase and then back to a python script, additionally it is much simpler and takes less time to figure out. After every callback decorator I have a function expressing how the app should call functions for generating maps etc using details from the inputs. This Python script uses a variety of programming styles; The use of functions calling more functions to solve indiviudal problems in a step-by-step manner is procedural. On the other hand each sub function inherits data from the main function which has already been filtered to an extent.
+                    These callbacks and their functions create a harmony between Procedural and Object Orientated Programming which allows me to write a 4 in 1 python script. It executes the Document Object Model (HTML), the styling for each element (CSS), the data filtering (Python), and the user inputs being relayed to my script (Javascript) all inside one python script.  
+                    
+                    Having said that, it does come with its downsides. You cannot use custom JavaScript in a dash python app. This limits me to only having interactive graphs on only one page and prohibits me from making a form in the same page as my visualisations. However I needed the form to involve javacript for advanced requirements. To solve this I implemented a check, whereby if the url was not visualisations then the app would return an empty layout instead. On top of this I added a custom-template html file that ran with the visualisations page. 
+                    This effectively meant that you can click buttons from the custom template as well as interact with the dash app at the same time. If you pressed on home, then it would take you to that html file and since it wasnt a dash page you could then run JS and CSS on that.
+                    I took a simple approach for my html files. Since I only have 3 html files, I didn't see the point in creating a css file or a js script. It was much quicker just copying whatever parts I needed from one page to another.
+                   
+                </p>
+                <p>
+                    A challenge I encountered during development was implementing a validation message system in response to user input on the recommendations page. The goal was to provide users with feedback based on their input regarding their proposed car journey, using basic conditional logic in JavaScript. However, I wanted to ensure that the feedback message did not repeatedly append to the output. Instead, I tried implementing a check to determine whether the message container already had content. If it contained existing content, the old message would be cleared before displaying the new one.
+                </p>
+                <img src="img5.png">
+                <div class = "image-left">
+                    <img src="img1.png">
+                    <p>
+                        Initially, I attempted to create the message container `div` using JavaScript. This approach resulted in a `TypeError: null` when trying to access the element, as the created `div` was not properly referenced in the Document Object Model (DOM). To resolve this issue, I initialized the message container `div` within the HTML structure, ensuring it couldn't be null before the JS read it. This eliminated the `TypeError: null` problem. 
+                    </p>
+                </div>
+                
+                <div class = "image-right">
+                    <img src="img2.png">
+                    <p>
+                        However, this led to a new issue: a `TypeError: null` when attempting to access the `style` property of the message container. I discovered that this was due to JS scoping and inheritance rules, which prevented me from directly accessing the message container `div` within its parent container.
+                        To resolve this issue, I first accessed the parent container (the form) using '.closest' before utilising the `querySelector` method to reference the message container within the parent's scope. This approach is similar to the chain rule in calculus whereby nested elements must be resolved step by step.
+                    </p>
+                </div>
+                
+                <p>
+                    This successfully resolved the scoping issue and ensured that the validation message system functioned as intended. This solution allowed for feedback to be displayed to users without duplicating messages or encountering runtime errors.
+                </p>
+            </div>
+
+            <div class = 'blog-card' id="Flowchart">
+                <h2>Flowchart</h2>
+                <img src="img3.png"> 
+            </div>
+
+            <div class="blog-card" id="Psuedocode">
+                <h1 class = 'workflowh1'>Psuedocode</h1>
+
+                <h2>1. Import Necessary Libraries</h2>
+                <ul>
+                    <li>Import libraries such as <code>geopandas</code>, <code>dash</code>, <code>pandas</code>, <code>folium</code>, <code>plotly</code>, and <code>flask</code>.</li>
+                    <li>Import specific components from Dash: <code>html</code>, <code>dcc</code>, <code>Input</code>, <code>Output</code>, <code>callback</code>.</li>
+                </ul>
+            
+                <h2>2. Load Custom HTML Template</h2>
+                <ul>
+                    <li>Open and read the custom HTML template file (<code>custom_template.html</code>).</li>
+                    <li>Override Dash's default HTML template with the custom template.</li>
+                </ul>
+            
+                <h2>3. Initialize the Dash App</h2>
+                <ul>
+                    <li>Create a Dash app instance with <code>suppress_callback_exceptions=True</code> to avoid callback validation errors.</li>
+                    <li>Set the app's layout to include a <code>dcc.Location</code> component for URL routing and a <code>html.Div</code> for dynamic page content.</li>
+                </ul>
+            
+                <h2>4. Serve Static Files</h2>
+                <ul>
+                    <li>Define a Flask route (<code>/assets/&lt;path:path&gt;</code>) to serve static files (images and CSS) from the <code>assets</code> folder.</li>
+                </ul>
+            
+                <h2>5. Define App Layout</h2>
+                <ul>
+                    <li>Create a layout for the home page (<code>home_layout</code>) and the visualizations page (<code>visualizations_layout</code>).</li>
+                    <li>The visualizations page includes:
+                        <ul>
+                            <li>A state dropdown for filtering data.</li>
+                            <li>A date picker range for selecting a date range.</li>
+                            <li>A severity range slider for filtering by crash severity.</li>
+                            <li>A data table displaying state information.</li>
+                            <li>Various visualizations:
+                                <ul>
+                                    <li>Choropleth map</li>
+                                    <li>Heat map</li>
+                                    <li>Bar chart</li>
+                                    <li>Pie chart</li>
+                                    <li>Histogram</li>
+                                    <li>Scatter plot</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            
+                <h2>6. Load and Preprocess Data</h2>
+                <ul>
+                    <li>Check if the URL is <code>visualisations</code> before loading the dataset from <code>cleaned_data.csv</code>.</li>
+                    <li>Convert the dataset into a GeoDataFrame using latitude and longitude columns.</li>
+                    <li>Clean and preprocess the data:
+                        <ul>
+                            <li>Remove excess zeros from timestamps using regex.</li>
+                            <li>Extract the year from the <code>Start_Time</code> column using string slicing.</li>
+                            <li>Convert time columns into datetime objects using <code>pd.to_datetime(data['Start_Time'])</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Load US states shapefiles for mapping.</li>
+                </ul>
+            
+                <h2>7. Define Callbacks for Dynamic Updates</h2>
+                <ul>
+                    <li>Create a callback to switch between pages based on the URL pathname.</li>
+                    <li>Create callbacks to update visualizations based on user input (selected states, date range, severity range).</li>
+                    <li>Filter data based on user input.</li>
+                    <li>Generate updated visualizations:
+                        <ul>
+                            <li>Choropleth map</li>
+                            <li>Heat map</li>
+                            <li>Bar chart</li>
+                            <li>Pie chart</li>
+                            <li>Histogram</li>
+                            <li>Scatter plot</li>
+                        </ul>
+                    </li>
+                    <li>Return the updated visualizations to the front end.</li>
+                </ul>
+            
+                <h2>8. Define Helper Functions for Visualizations</h2>
+                <ul>
+                    <li><code>update_chloro()</code>: Generate a choropleth map showing crash counts by state.</li>
+                    <li><code>update_heat()</code>: Generate a heat map showing crash hotspots.</li>
+                    <li><code>update_bar()</code>: Generate a bar chart showing crash counts by state and severity.</li>
+                    <li><code>update_pie()</code>: Generate an animated pie chart showing crash percentages by state over time.</li>
+                    <li><code>update_time_series()</code>: Generate a time series graph showing crash trends over time.</li>
+                    <li><code>update_map_graph()</code>: Generate a map graph showing crash locations.</li>
+                    <li><code>update_histogram()</code>: Generate a histogram showing crash counts by hour of the day.</li>
+                    <li><code>update_scatter()</code>: Generate a scatter plot showing the frequency of high-severity crashes by weather condition.</li>
+                </ul>
+            
+                <h2>9. Run the App</h2>
+                <ul>
+                    <li>Start the Dash app in debug mode.</li>
+                </ul>
+                <p>
+                    This code outlines the steps for performing data analytics with Pandas and visualising it through a Dash data application utilising a custom html template accessed via Flask. It includes importing necessary libraries, loading and exploring the dataset, cleaning the data, performing analysis (such as grouping and filtering data), visualizing the data using various chart and map types, saving the results, and presenting the findings to the user. Each step ensures the data is processed, analyzed, and presented effectively.
+                </p>
+            </div>
+
+            <div id="TestCases">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test Case ID</th>
+                            <th>Description</th>
+                            <th>Preconditions</th>
+                            <th>Test Steps</th>
+                            <th>Expected Results</th>
+                            <th>Actual Results</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DA001</td>
+                            <td>Verify data loading from CSV</td>
+                            <td>CSV file exists</td>
+                            <td>Use <code>pd.read_csv()</code> to load the file<br>Use <code>data.info()</code> to check shape</td>
+                            <td>Dataframe loaded with correct shape and data</td>
+                            <td>Dataframe loaded with correct shape and data</td>
+                            <td>pass</td>
+                        </tr>
+                        <tr>
+                            <td>DA002</td>
+                            <td>Verify data cleaning</td>
+                            <td>DataFrame is loaded</td>
+                            <td>Format the time columns using <code>pd.to_datetime()</code></td>
+                            <td>Time values all have same format</td>
+                            <td>Time values all have same format</td>
+                            <td>pass</td>
+                        </tr>
+                        <tr>
+                            <td>DA003</td>
+                            <td>Verify data filtering</td>
+                            <td>DataFrame is loaded</td>
+                            <td><code>TEXAS = data[data['State']=='Texas']</code><br>Check using <code>Texas['State'].unique()</code></td>
+                            <td>Only Texas car crashes will be held inside TEXAS</td>
+                            <td>Only Texas car crashes are held inside TEXAS</td>
+                            <td>pass</td>
+                        </tr>
+                        <tr>
+                            <td>DA004</td>
+                            <td>Verify data visualisation</td>
+                            <td>DataFrame is loaded</td>
+                            <td>Use <code>plotly.express</code> to create bar chart<br>Display bar chart</td>
+                            <td>Bar chart is displayed with correct data</td>
+                            <td>Bar chart is displayed with correct data</td>
+                            <td>pass</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="blog-card" id="Evaluation">
+                <h2>Evaluation</h2>
+                <p>
+                    This project has been successfully developed using a combination of powerful libraries and frameworks, including Pandas, Dash, Flask, Geopandas, and Plotly. The application is designed with a clean, modular structure, ensuring ease of updating and maintenance. It houses interactive features that allow users to filter and visualize data dynamically. The application loads, preprocesses, and visualizes the dataset, and it has been rigorously tested across various scenarios to ensure reliability. The user interface is intuitive, making it accessible for users to explore and interact with the visualizations. The geospatial maps enhances the accessibility of the data, enabling users to identify geographical trends and patterns that might otherwise go unnoticed.
+
+                    Looking ahead, there are several areas for future improvements. One potential enhancement is the addition of more interactive features, such as allowing users to upload their own geospatial data for visualization. This would make the application more versatile and focused more on the user. Additionally, the application could benefit from the integration of mathematical modeling techniques to predict car crash trends and propose effective countermeasures. Performance optimization is another area for improvement, and techniques like <a href="https://dash.plotly.com/performance">memoization</a> could be employed to enhance the application's responsiveness, especially when handling large datasets.
+
+                    Furthermore, the application could be enriched by integrating external APIs that provide additional geographical and satellite data. For instance, APIs like those from <a href ="https://isrostats.in/apis">ISRO Stats</a>, <a href ="https://sat.terrestre.ar">Satélite Terrestre</a> <a href ="https://tle.ivanstanojevic.me/#/tle/28654">TLE</a> data could be used to predict satellite visibility and incorporate real-time geospatial insights. These APIs would have allowed for a greater focus on predictive modeling, reducing the time spent on data cleaning and filtering. By leveraging such APIs, the application could offer more analytical capabilities, making it more valuable for organizations seeking to gain insights from complex datasets. Overall, these enhancements would elevate the application's functionality, performance, and user experience, making it a more robust tool for data analysis and visualization.
+                </p>
+            </div>
+            <div class = "blog-card" id="references">
+                <h2>References</h2>
+                <a href="https://brandkit.com/asset-page/170729-how-to-create-a-background-image-slide-show-using-css-animations-no-javascript-required">Animated html img background</a>
+                <a href="https://plotly.com/python/colorscales/#explicitly-constructing-a-color-scale">Colour scales for plotly graphs</a>
+                <a href="https://plotly.com/python/animations/#current-animation-limitations-and-caveats">Animated pie chart</a>
+                <a href="https://stackoverflow.com/questions/20646822/how-to-serve-static-files-in-flask">Serving static html files using flask</a>
+                <a href="https://web.dev/articles/preload-responsive-images">Preloading img background to avoid white screen loading error</a>
+                <a href="https://dash.plotly.com/basic-callbacks">Basic callbacks</a>
+                <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoDataFrame.explore.html">Geopandas explore function returns map</a>
+                <a href="https://dash.plotly.com/external-resources">Overriding JS and CSS</a>
+                <a href="https://plotly.com/python/choropleth-maps/">Chloropleth map</a>
+                <a href="https://geopandas.org/en/stable/docs/reference/api/geopandas.points_from_xy.html">Creating geometry column from existing lat and long columns</a>
+                <a href="https://dash.gallery/dash-uber-rides-demo/?_gl=1*114hjr2*_gcl_au*MjEyNTE1MzY5NC4xNzQxNjM5MzM1*_ga*MzQ1MzA4MTI3LjE3NDE2MzkzMzU.*_ga_6G7EE0JNSC*MTc0MjI0NDY5OC42LjEuMTc0MjI0NzE3NS42MC4wLjA.">Where I got the idea for histogram that can filter data for map</a>
+                <a href="https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2024&layergroup=States+%28and+equivalent%29">State boundaries data</a>
+                <a href="https://www.kaggle.com/code/devbilalkhan/geospatial-insights-us-car-accidents/input">ORIGINAL ACCIDENTS CSV FILE BECAUSE I COULDNT UPLOAD -- TOO BIG</a>
+                <a href = "https://python-visualization.github.io/folium/latest/user_guide/plugins/heatmap.html">Creating heatmaps</a>
+                <a href = "https://dash.plotly.com/datatable">Accessible State code to state datatable</a>
+                <a href="https://github.com/manoj-101-dev/Form-and-Table/tree/main">Form html and JS</a>
+                <a href="https://www.w3schools.com/jsref/met_element_closest.asp">JS closest function which resolved inheritance issue</a>
+                <a href="https://dash.plotly.com/dash-html-components/iframe">Returning map outputs inside callbacks as SrcDoc because the dash element is an iframe</a>
+                <a href="https://www.w3schools.com/tags//att_srcdoc.asp">Further reading on srcdoc importance in relation to iframe</a>
+            </div>
+            <div class = "blog-card" id="Word_Count">
+                <table>
+                    <tr>
+                        <th>Section</th>
+                        <th>Word Count</th>
+                    </tr>
+                    <tr>
+                        <td>Brief</td>
+                        <td>Video</td>
+                    </tr>
+                    <tr>
+                        <td>Investigation</td>
+                        <td>399</td>
+                    </tr>
+                    <tr>
+                        <td>Plan</td>
+                        <td>399</td>
+                    </tr>
+                    <tr>
+                        <td>Create</td>
+                        <td>985</td>
+                    </tr>
+                    <tr>
+                        <td>Evaluation</td>
+                        <td>304</td>
+                    </tr>
+                    <tr>
+                        <td><b>Total</b></td>
+                        <td>2087</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+</body>
+
+
+<!-- 
+
+-->
